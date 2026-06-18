@@ -57,7 +57,7 @@ MVP web app for Mirror Social — built with Next.js 16, TypeScript, and Supabas
 |---|---|
 | `/` | Landing page |
 | `/login` | Authentication / login |
-| `/onboarding` | New-user onboarding flow |
+| `/onboarding` | Five-step onboarding questionnaire (resumable) |
 | `/clone` | Clone profile setup |
 | `/daily` | Daily report |
 | `/matches` | Match list |
@@ -78,8 +78,20 @@ src/
     matches/
     chat/
     settings/
+    onboarding/
+      page.tsx           # Loads saved answers, renders the questionnaire
+      OnboardingFlow.tsx # Client multi-step flow (navigation, validation, autosave)
+      actions.ts         # Server actions: save draft, submit
   lib/
+    onboarding/
+      schema.ts      # Shared answer types, options, defaults, validation
     supabase/
       client.ts      # Browser Supabase client
       server.ts      # Server-side Supabase client (for Server Components / Route Handlers)
 ```
+
+Onboarding answers are persisted per-section as JSONB in the
+`onboarding_responses` table (see
+`supabase/migrations/20260618000003_onboarding_responses.sql`). An unfinished
+questionnaire is saved as a draft (`completed_at` is `NULL`) so users can resume
+or edit later.
