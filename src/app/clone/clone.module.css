@@ -1,0 +1,276 @@
+.container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: #555;
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Approval / social-pool status banner */
+.statusBanner {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  border: 1px solid;
+}
+
+.statusApproved {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #047857;
+}
+
+.statusUnapproved {
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #b45309;
+}
+
+.statusDot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.statusDotApproved {
+  background: #10b981;
+}
+
+.statusDotUnapproved {
+  background: #f59e0b;
+}
+
+.statusTitle {
+  font-weight: 600;
+}
+
+/* Profile sections */
+.card {
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.section + .section {
+  border-top: 1px solid #eee;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+}
+
+.sectionLabel {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #6b7280;
+  margin-bottom: 0.35rem;
+}
+
+.sectionValue {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #1f2937;
+  white-space: pre-wrap;
+}
+
+.cloneName {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #eff5ff;
+  border: 1px solid #cfe0ff;
+  color: #1d4ed8;
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.tagRemove {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: #1d4ed8;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.boundaryGroup + .boundaryGroup {
+  margin-top: 0.85rem;
+}
+
+.boundaryHeading {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+
+.boundaryList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #374151;
+}
+
+.notes {
+  font-size: 0.85rem;
+  color: #6b7280;
+  margin-top: 0.5rem;
+  font-style: italic;
+}
+
+/* Edit-mode fields */
+.label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.hint {
+  display: block;
+  color: #6b7280;
+  font-size: 0.78rem;
+  margin-bottom: 0.4rem;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.98rem;
+  font-family: inherit;
+  background: #fff;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+}
+
+.inlineAdd {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.inlineAdd .input {
+  flex: 1;
+}
+
+/* Buttons */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.button {
+  border-radius: 8px;
+  padding: 0.6rem 1.15rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: #2563eb;
+  color: #fff;
+}
+
+.approve {
+  background: #059669;
+  color: #fff;
+}
+
+.secondary {
+  background: #fff;
+  color: #333;
+  border-color: #ccc;
+}
+
+.message {
+  font-size: 0.88rem;
+  margin-top: 0.85rem;
+}
+
+.error {
+  color: #dc2626;
+}
+
+.success {
+  color: #047857;
+}
+
+.provenance {
+  font-size: 0.78rem;
+  color: #9ca3af;
+  margin-top: 1.25rem;
+}
+
+.empty {
+  border: 1px dashed #d1d5db;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: #4b5563;
+}
+
+@media (max-width: 480px) {
+  .button {
+    flex: 1 1 auto;
+  }
+
+  .spacer {
+    display: none;
+  }
+}
