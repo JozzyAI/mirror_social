@@ -1,6 +1,6 @@
 # Mirror Social
 
-MVP web app for Mirror Social — built with Next.js 15, TypeScript, and Supabase.
+MVP web app for Mirror Social — built with Next.js 16, TypeScript, and Supabase.
 
 ## Getting started
 
