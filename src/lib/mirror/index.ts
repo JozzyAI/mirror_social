@@ -22,6 +22,8 @@ export {
   parseMirrorProfileOutput,
 } from "./validation";
 export { MockMirrorProfileProvider } from "./mock-provider";
+export type { EditableMirrorProfile, SanitizeResult } from "./review";
+export { deriveEditableProfile, sanitizeEditableProfile } from "./review";
 
 // Returns the configured provider. Defaults to the deterministic mock, which is
 // also the only safe choice for local development and tests.

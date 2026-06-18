@@ -90,9 +90,9 @@ src/
       OnboardingFlow.tsx # Client multi-step flow (navigation, validation, autosave)
       actions.ts         # Server actions: save draft, submit
     clone/
-      page.tsx                 # Shows the generated mirror profile + safety boundaries
-      GenerateCloneSection.tsx # Client control to generate/regenerate the profile
-      actions.ts               # Server action: generate from onboarding + save to DB
+      page.tsx                 # Loads the clone profile + onboarding state, renders review UI
+      CloneProfileManager.tsx  # Client: review/edit sections, regenerate, approve
+      actions.ts               # Server actions: generate, update (edit), approve
   lib/
     onboarding/
       schema.ts      # Shared answer types, options, defaults, validation
@@ -100,6 +100,7 @@ src/
       types.ts         # Mirror-profile input/output types
       provider.ts      # MirrorProfileProvider abstraction (returns raw response)
       validation.ts    # Validates raw provider responses into typed output
+      review.ts        # Derives & sanitizes the user-editable profile sections
       mock-provider.ts # Deterministic, offline mock provider
       index.ts         # getMirrorProvider() + generateMirrorProfile() service
     supabase/
@@ -123,3 +124,26 @@ text for downstream matching. Results are saved to the `mirror_profiles` table
 (see `supabase/migrations/20260618000004_mirror_profile_generation.sql`). The
 default `mock` provider is deterministic and makes no external calls, so the
 feature works offline and in tests.
+
+### Mirror profile review & approval
+
+`/clone` is also where the user **reviews, edits, regenerates, and approves**
+the clone before it can enter the social pool:
+
+- The page displays the clone name, personality summary, interests, social
+  style, looking-for preferences, and safety boundaries — derived from the
+  onboarding answers and generation output (`src/lib/mirror/review.ts`).
+- Users can edit every visible section (and the boundary lists) in place; edits
+  are validated/sanitized server-side and re-open approval.
+- Users can regenerate the profile from their current onboarding answers.
+- A clone starts **unapproved** (`status = 'building'`, `approved_by_user =
+  false`) and is clearly marked **not active in the social pool**. It only
+  becomes active once the user **explicitly approves** it
+  (`approved_by_user = true`, `status = 'active'`). Any later edit or regenerate
+  reverts it to unapproved so an approved clone always reflects exactly what the
+  user signed off on.
+
+The editable fields and the approval gate are added by
+`supabase/migrations/20260618000005_mirror_profile_review.sql`. See
+`MANUAL_VERIFICATION_CLONE.md` for the documented edit / regenerate / approve
+checks.
