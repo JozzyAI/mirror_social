@@ -51,12 +51,14 @@ MVP web app for Mirror Social — built with Next.js 16, TypeScript, and Supabas
 | `npm run lint` | ESLint via Next.js |
 | `npm run type-check` | TypeScript type checking only (no emit) |
 | `npm test` | Run unit tests (Vitest) |
+| `npm run seed:fake-clones` | Seed/update the 36 fake mirror profiles used to populate the demo social pool (idempotent) |
 
 ### Optional environment variables
 
 | Variable | Description |
 |---|---|
 | `MIRROR_LLM_PROVIDER` | LLM provider used to generate mirror profiles. Defaults to a deterministic, offline `mock` provider. Supported: `mock`. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role key, only needed to run `npm run seed:fake-clones` (bypasses RLS to write `fake_mirror_profiles`). Never expose to the browser. |
 
 ## Routes
 
@@ -70,6 +72,7 @@ MVP web app for Mirror Social — built with Next.js 16, TypeScript, and Supabas
 | `/matches` | Match list |
 | `/chat` | Chat interface |
 | `/settings` | User settings |
+| `/admin/clones` | Internal clone list — every real + fake clone active in the social pool |
 
 ## Project structure
 
@@ -85,6 +88,10 @@ src/
     matches/
     chat/
     settings/
+    admin/
+      clones/
+        page.tsx          # Internal real + fake clone list (read-only)
+        clones.module.css
     onboarding/
       page.tsx           # Loads saved answers, renders the questionnaire
       OnboardingFlow.tsx # Client multi-step flow (navigation, validation, autosave)
@@ -103,9 +110,20 @@ src/
       review.ts        # Derives & sanitizes the user-editable profile sections
       mock-provider.ts # Deterministic, offline mock provider
       index.ts         # getMirrorProvider() + generateMirrorProfile() service
+    fakeClones/
+      types.ts   # Seed input + expanded fake clone profile types
+      data.ts     # FAKE_CLONE_SEEDS — 36 curated demo profiles (12 per intent)
+      build.ts    # Expands a seed input into the full JSON profile + embedding text
+      index.ts
+    adminClones/
+      rows.ts    # Pure row-shaping for the /admin/clones table (real + fake)
+      types.ts
+      index.ts
     supabase/
       client.ts      # Browser Supabase client
       server.ts      # Server-side Supabase client (for Server Components / Route Handlers)
+scripts/
+  seed-fake-clones.ts  # Upserts FAKE_CLONE_SEEDS into fake_mirror_profiles (idempotent)
 ```
 
 Onboarding answers are persisted per-section as JSONB in the
