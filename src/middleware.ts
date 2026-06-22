@@ -8,6 +8,7 @@ const PROTECTED_ROUTES = [
   "/matches",
   "/chat",
   "/settings",
+  "/admin",
 ];
 
 export async function middleware(request: NextRequest) {
